@@ -419,3 +419,11 @@ test('dance_mode: serializacao/validacao presentes no BrightScript e no build to
   assert.ok(py.includes('dance_mode'), 'build_parsejson_app.py trata dance_mode');
   assert.ok(py.includes('"helper"'), 'build_parsejson_app.py valida valores de dance_mode');
 });
+
+test('kernels.json: colisao de sufixo percorre todos os alvos no BrightScript (helper sem for-each aninhado)', () => {
+  const brs = read('apps/miragem-roku/components/MiragemScene.brs');
+  assert.ok(brs.includes('function targetBuildSuffixCollision('));
+  assert.ok(brs.includes('targetBuildSuffixCollision(m.kernelTargets, getStr(kt, "id"), suffix, kbuild)'));
+  assert.ok(brs.includes('targetBuildSuffixCollision(m.bsTargets, getStr(t, "id"), suffix, tbuild)'));
+  assert.equal(/for each ot in m\.(kernelTargets|bsTargets)/.test(brs), false);
+});

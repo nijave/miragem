@@ -5026,6 +5026,21 @@ function dynPrepareParseJson() as Boolean
     return true
 end function
 
+function targetBuildSuffixCollision(targets as Object, ownId as String, suffix as String, ownBuild as String) as Boolean
+    if targets = invalid then return false
+    for i = 0 to targets.Count() - 1
+        ot = targets[i]
+        if getStr(ot, "id") <> ownId then
+            ob = getStr(ot, "build")
+            osfx = ob
+            op = Instr(1, ob, ".")
+            if op > 0 then osfx = Mid(ob, op + 1)
+            if osfx = suffix and ob <> ownBuild then return true
+        end if
+    end for
+    return false
+end function
+
 function findParseJsonTarget(info as Object) as Object
     if m.bsTargets = invalid then return invalid
     print "MIRAGEM: findParseJsonTarget raw os='"; info.os; "' build='"; info.build; "' buildNumber='"; info.buildNumber; "' model='"; info.model; "' hw='"; info.hw; "' modelNumber='"; info.modelNumber; "' modelName='"; info.modelName; "' modelDisplay='"; info.modelDisplay; "' ecp="; info.ecp
@@ -5038,16 +5053,7 @@ function findParseJsonTarget(info as Object) as Object
         if p > 0 then suffix = Mid(tbuild, p + 1)
         osOk = osCompatible(tos, info)
         fullBuildOk = (tbuild <> "" and (Instr(1, info.buildNumber, tbuild) > 0 or Instr(1, info.raw, tbuild) > 0))
-        suffixCollision = false
-        for each ot in m.bsTargets
-            if getStr(ot, "id") <> getStr(t, "id") then
-                ob = getStr(ot, "build")
-                osfx = ob
-                op = Instr(1, ob, ".")
-                if op > 0 then osfx = Mid(ob, op + 1)
-                if osfx = suffix and ob <> tbuild then suffixCollision = true
-            end if
-        end for
+        suffixCollision = targetBuildSuffixCollision(m.bsTargets, getStr(t, "id"), suffix, tbuild)
         buildOk = false
         if suffixCollision then
             buildOk = fullBuildOk
@@ -5090,16 +5096,7 @@ function findKernelTarget(kernelText as String, info as Object) as Object
         kernelOk = kver <> "" and (Instr(1, ver, kver) > 0 or Instr(1, uname, kver) > 0)
         archOk = karch = "" or Instr(1, LCase(uname), LCase(karch)) > 0
         fullBuildOk = (kbuild <> "" and (Instr(1, buildline, kbuild) > 0 or Instr(1, plid, kbuild) > 0 or Instr(1, "" + info.buildNumber, kbuild) > 0))
-        suffixCollision = false
-        for each ot in m.kernelTargets
-            if getStr(ot, "id") <> getStr(kt, "id") then
-                ob = getStr(ot, "build")
-                osfx = ob
-                op = Instr(1, ob, ".")
-                if op > 0 then osfx = Mid(ob, op + 1)
-                if osfx = suffix and ob <> kbuild then suffixCollision = true
-            end if
-        end for
+        suffixCollision = targetBuildSuffixCollision(m.kernelTargets, getStr(kt, "id"), suffix, kbuild)
         buildOk = false
         if suffixCollision then
             buildOk = fullBuildOk
