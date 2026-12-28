@@ -107,7 +107,7 @@ def test_pc_selector(td):
     env6 = env_lines(os.path.join(out6, "appx", "target.env"))
     assert env6["id"] == "3930br-16.0.4.853" and env6["ghostlock_version"] == "2"
     assert env6["stamp_mode"] == "classic" and env6["stamp_shift"] == "0" and "stamp_iov" not in env6
-    assert env6["model_ids"] == "3930X,3930BR" and env6["model_numbers"] == "3930BR" and env6["model_names"] == "EXPRESS"
+    assert env6["model_ids"] == "3930X,3930BR" and env6["model_numbers"] == "3930X,3930BR" and env6["model_names"] == "EXPRESS"
     assert all(k in env6 for k in V2_KEYS)
     assert open(os.path.join(out6, "MODE"), encoding="utf-8").read().strip() == "experimental"
     assert json.load(open(os.path.join(out6, "appx", "target.json"), encoding="utf-8"))["id"] == "3930br-16.0.4.853"

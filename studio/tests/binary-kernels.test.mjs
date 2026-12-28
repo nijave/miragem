@@ -268,7 +268,7 @@ test('kernels.json: split explicito GhostLock v1 legacy 15.0.4 x v2 H536X 15.3.4
   assert.equal(t3930aeh.build, 'AEH.04E00853A');
   assert.equal(t3930aeh.kernel, '4.9.185-grsec');
   assert.deepEqual(t3930aeh.model_ids, ['3930X', '3930BR']);
-  assert.deepEqual(t3930aeh.model_numbers, ['3930BR']);
+  assert.deepEqual(t3930aeh.model_numbers, ['3930X', '3930BR']);
   assert.deepEqual(t3930aeh.model_names, ['EXPRESS']);
   assert.deepEqual(t3930aeh.hw_models, []);
   assert.deepEqual(t3930aeh.verified, ['read', 'root', 'chroot-escape', 'superroot']);
@@ -371,6 +371,10 @@ test('kernels.json: split explicito GhostLock v1 legacy 15.0.4 x v2 H536X 15.3.4
   assert.equal(m3930New.matched.length, 1);
   assert.equal(m3930New.best.target.id, '3930br-16.0.4.853');
   assert.equal(m3930New.best.target.stamp_shift, 0);
+  // unidade dos EUA reporta modelNumber 3930X
+  const m3930us = matchTargets({ kernel: '4.9.185-grsec', arch: 'armv7', os: '16.0.4', softwareBuild: '853', buildInfo: 'AEH.04E00853A_@20261028_02:10', uname: 'Linux X 4.9.185-grsec armv7l', ...hw3930, modelNumber: '3930X' }, KERNELS);
+  assert.equal(m3930us.matched.length, 1);
+  assert.equal(m3930us.best.target.id, '3930br-16.0.4.853');
   assert.ok(m3930New.best.checks.every((c) => c.ok));
   assert.equal(matchTargets({ kernel: '4.9.185-grsec', arch: 'armv7', os: '16.0.4', softwareBuild: '853', buildInfo: 'E4H.04E00853A_@20261028_02:10', uname: 'Linux X 4.9.185-grsec armv7l', ...hw3930 }, KERNELS).matched.length, 0);
   // H536X com build 16.0.4 853 AEH NAO casa 3930BR

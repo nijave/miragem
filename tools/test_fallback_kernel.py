@@ -290,7 +290,7 @@ def test_ghostlock_split_contract():
     t3930aeh = next(t for t in kj["targets"] if t["id"] == "3930br-16.0.4.853")
     assert t3930aeh["ghostlock_version"] == 2 and t3930aeh["stamp_mode"] == "classic"
     assert t3930aeh["stamp_shift"] == 0 and t3930aeh.get("stamp_iov") is None
-    assert t3930aeh["model_ids"] == ["3930X", "3930BR"] and t3930aeh["model_numbers"] == ["3930BR"] and t3930aeh["model_names"] == ["EXPRESS"]
+    assert t3930aeh["model_ids"] == ["3930X", "3930BR"] and t3930aeh["model_numbers"] == ["3930X", "3930BR"] and t3930aeh["model_names"] == ["EXPRESS"]
     assert t3930aeh["hw_models"] == [] and t3930aeh["kernel"] == "4.9.185-grsec" and t3930aeh["build"] == "AEH.04E00853A"
     assert t3930aeh["os"] == "16.0.4.853" and t3930aeh["build_suffix"] == "04E00853A"
     assert t3930aeh["verified"] == ["read", "root", "chroot-escape", "superroot"] and t3930aeh["superroot"]["verified"] == ["mount", "proc", "dmesg", "chmod", "mknod", "unix", "shmat", "sysctl"]
@@ -403,7 +403,7 @@ def test_ghostlock_split_contract():
     assert "\nlock_optional=1\n" in env_3930aeh
     assert "\nstamp_mode=classic\n" in env_3930aeh and "\nstamp_shift=0\n" in env_3930aeh
     assert "\nstamp_iov=" not in env_3930aeh and "\nmodel_ids=3930X,3930BR\n" in env_3930aeh
-    assert "\nmodel_numbers=3930BR\n" in env_3930aeh and "\nmodel_names=EXPRESS\n" in env_3930aeh
+    assert "\nmodel_numbers=3930X,3930BR\n" in env_3930aeh and "\nmodel_names=EXPRESS\n" in env_3930aeh
     assert "\nghost_buf=0xc0771cd0\n" in env_3930aeh and "\ntask_cred=0x578\n" in env_3930aeh
     assert "\npanic_on_oops=0xc079f76c\n" in env_3930aeh
     for k in v2keys:

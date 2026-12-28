@@ -347,7 +347,7 @@ test('app BRS: le modelo especifico (roDeviceInfo+ECP pelo IP), H000X sozinho na
     const m3930doc = doc.targets.find((x) => x.id === '3930br-16.0.4.853');
     if (m3930doc) {
       assert.deepEqual(m3930doc.model_ids, ['3930X', '3930BR'], f + ':' + m3930doc.id);
-      assert.deepEqual(m3930doc.model_numbers, ['3930BR'], f + ':' + m3930doc.id);
+      assert.deepEqual(m3930doc.model_numbers, ['3930X', '3930BR'], f + ':' + m3930doc.id);
       assert.deepEqual(m3930doc.model_names, ['EXPRESS'], f + ':' + m3930doc.id);
       assert.deepEqual(m3930doc.hw_models, [], f + ':' + m3930doc.id);
       assert.equal(m3930doc.stamp_shift, 0, f + ':' + m3930doc.id);
@@ -418,4 +418,20 @@ test('dance_mode: serializacao/validacao presentes no BrightScript e no build to
   const py = read('tools/build_parsejson_app.py');
   assert.ok(py.includes('dance_mode'), 'build_parsejson_app.py trata dance_mode');
   assert.ok(py.includes('"helper"'), 'build_parsejson_app.py valida valores de dance_mode');
+});
+
+test('app Roku: nenhum for each aninhado percorre o mesmo array (o enumerador BrightScript e compartilhado)', () => {
+  const brs = read('apps/miragem-roku/components/MiragemScene.brs');
+  const open = [];
+  brs.split(/\r?\n/).forEach((line, i) => {
+    const s = line.trim();
+    const each = /^for each \w+ in ([^']+)/i.exec(s);
+    if (each) {
+      const list = each[1].trim().toLowerCase();
+      assert.equal(open.includes(list), false, `linha ${i + 1}: for each aninhado em ${list}`);
+      open.push(list);
+    } else if (/^for \w+ *=/i.test(s)) open.push('');
+    else if (/^end for\b/i.test(s)) open.pop();
+    else if (/^end (sub|function)\b/i.test(s)) open.length = 0;
+  });
 });

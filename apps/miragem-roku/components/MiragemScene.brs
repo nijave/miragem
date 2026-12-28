@@ -5039,7 +5039,9 @@ function findParseJsonTarget(info as Object) as Object
         osOk = osCompatible(tos, info)
         fullBuildOk = (tbuild <> "" and (Instr(1, info.buildNumber, tbuild) > 0 or Instr(1, info.raw, tbuild) > 0))
         suffixCollision = false
-        for each ot in m.bsTargets
+        ' por indice: for each aninhado no mesmo array encerra o laco externo
+        for oi = 0 to m.bsTargets.Count() - 1
+            ot = m.bsTargets[oi]
             if getStr(ot, "id") <> getStr(t, "id") then
                 ob = getStr(ot, "build")
                 osfx = ob
@@ -5091,7 +5093,9 @@ function findKernelTarget(kernelText as String, info as Object) as Object
         archOk = karch = "" or Instr(1, LCase(uname), LCase(karch)) > 0
         fullBuildOk = (kbuild <> "" and (Instr(1, buildline, kbuild) > 0 or Instr(1, plid, kbuild) > 0 or Instr(1, "" + info.buildNumber, kbuild) > 0))
         suffixCollision = false
-        for each ot in m.kernelTargets
+        ' por indice: for each aninhado no mesmo array encerra o laco externo
+        for oi = 0 to m.kernelTargets.Count() - 1
+            ot = m.kernelTargets[oi]
             if getStr(ot, "id") <> getStr(kt, "id") then
                 ob = getStr(ot, "build")
                 osfx = ob
